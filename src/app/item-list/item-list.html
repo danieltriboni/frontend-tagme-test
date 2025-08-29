@@ -1,0 +1,21 @@
+<div class="list-grid" *ngIf="items.length; else noItems">
+  
+
+  <article *ngFor="let it of items" class="item-article" [hidden]="q && !(it.title || '').toLowerCase().includes(q.toLowerCase())">
+    <img *ngIf="it.photoUrl" [src]="it.photoUrl" alt="foto"/>
+    <div style="padding:12px">
+      <h3 style="margin:0 0 8px">{{ it.title }}</h3>
+      <p class="small" style="max-height:4.8em;overflow:hidden">{{ it.description }}</p>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button (click)="edit(it._id)">Editar</button>
+        <button (click)="remove(it._id)">Excluir</button>
+      </div>
+    </div>
+  </article>
+
+  </div>
+  
+  <ng-template #noItems>
+    <p>Nenhum item encontrado.</p>
+  </ng-template>
+  

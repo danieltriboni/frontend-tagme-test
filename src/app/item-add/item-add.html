@@ -1,0 +1,28 @@
+<a class="link" href="/">← Voltar</a>
+<h2>{{ id ? 'Editar item' : 'Novo item' }}</h2>
+
+<div class="card">
+  <form [formGroup]="form" (ngSubmit)="save()" class="form-inline" novalidate>
+    <label>Título
+      <input formControlName="title" required />
+    </label>
+
+    <label>Descrição
+      <textarea formControlName="description" rows="6"></textarea>
+    </label>
+
+    <label>Foto
+      <input type="file" accept="image/*" (change)="onFile($event)" />
+    </label>
+
+    <div *ngIf="preview">
+      <strong>Preview:</strong>
+      <img [src]="preview" alt="preview" style="max-width:320px;border-radius:8px;margin-top:8px"/>
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <button type="submit" [disabled]="form.invalid || saving">{{ saving ? 'Salvando...' : 'Salvar' }}</button>
+      <a class="link" href="/">Cancelar</a>
+    </div>
+  </form>
+</div>
